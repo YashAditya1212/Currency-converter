@@ -9,11 +9,14 @@ import { useEffect, useState } from "react";
 function useCurrencyInfo(currency){
     const [data,setData]= useState({}) // Default empty object so that it may not crash if API not works
     useEffect( ()=>{
-        fetch(`https://cdn.jsdelivr.net/gh/fawazahmed0/currency-api@1/latest/currencies/${currency}.json`)
+        fetch(`https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${currency}.json`)
+        .then((response) => response.json())
+        .then((response) => setData(response[currency])) // here setData will get a json so we need to use object.currency to access value so we have used square notation
+        console.log(data);   
     }, [currency])
-    .then((response) => response.json())
-    .then((response) => setData(response[currency])) // here setData will get a json so we need to use object.currency to access value so we have used square notation
-    console.log(data);
+    console.log(data)
+    
+   
     return data;
 }
 export default useCurrencyInfo;
